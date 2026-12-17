@@ -84,9 +84,21 @@ button { cursor: pointer; }
   position: fixed; right: 16px; bottom: 16px; width: 300px; height: min(440px, calc(100vh - 90px));
   display: flex; flex-direction: column; overflow: hidden; z-index: 4;
 }
-.chat-testa { padding: 10px 14px; font: 700 15px var(--serif); background: var(--verde); color: #fff; }
+.chat-testa {
+  padding: 8px 8px 8px 14px; font: 700 15px var(--serif); background: var(--verde); color: #fff;
+  display: flex; align-items: center; gap: 8px; cursor: grab; user-select: none; touch-action: none;
+}
+.chat-testa.trascino { cursor: grabbing; }
+.chat-testa .titolo { flex: 1; white-space: nowrap; }
 .chat-testa small { font: 400 11px var(--sans); opacity: .75; margin-left: 6px; }
-#chiudi-chat { float: right; background: none; border: 0; color: #fff; font-size: 20px; line-height: 16px; display: none; }
+.chat-testa button { background: #ffffff22; border: 0; color: #fff; width: 26px; height: 26px; border-radius: 8px; font-size: 15px; line-height: 1; }
+.chat-testa button:hover { background: #ffffff44; }
+#non-letti-testa { background: var(--cotto); border-radius: 99px; padding: 1px 8px; font: 700 12px var(--sans); }
+#chiudi-chat { display: none; }
+/* chat ridotta: resta solo la barra del titolo */
+#chat.ridotta { height: auto; width: 190px; }
+#chat.ridotta #messaggi, #chat.ridotta #form-chat, #chat.ridotta .chat-testa small { display: none; }
+#chat.ridotta #riduci-chat { transform: rotate(180deg); }
 #messaggi { list-style: none; margin: 0; padding: 10px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
 #messaggi li { max-width: 82%; align-self: flex-start; }
 #messaggi li .chi-scrive { font-size: 11px; color: #7a6a58; margin: 4px 0 1px 10px; display: flex; gap: 5px; align-items: center; }
@@ -147,7 +159,12 @@ button { cursor: pointer; }
   #scheda { bottom: 128px; left: 8px; right: 84px; width: auto; padding: 8px 10px; }
   #scheda p { font-size: 12.5px; }
   #plancia { bottom: 8px; left: 8px; right: 8px; transform: none; min-width: 0; }
-  #chat { right: 0; left: 0; bottom: 0; width: auto; height: 62vh; border-radius: 14px 14px 0 0; display: none; }
+  #chat, #chat.ridotta {
+    right: 0 !important; left: 0 !important; bottom: 0 !important; top: auto !important;
+    width: auto; height: 62vh; border-radius: 14px 14px 0 0; display: none;
+  }
+  .chat-testa { cursor: default; }
+  #riduci-chat { display: none; }
   #chat.aperta { display: flex; }
   #chiudi-chat { display: block; }
   #apri-chat { display: block; bottom: 128px; right: 8px; }

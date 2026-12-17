@@ -44,7 +44,12 @@
 
 <button id="apri-chat" class="pillola" hidden>Chat <b id="non-letti" hidden></b></button>
 <aside id="chat" hidden>
-  <div class="chat-testa">Chat della stanza <small>temporanea</small><button id="chiudi-chat" aria-label="Chiudi">×</button></div>
+  <div class="chat-testa" id="chat-testa" title="Trascina per spostare la chat">
+    <span class="titolo">Chat <small>temporanea</small></span>
+    <b id="non-letti-testa" hidden></b>
+    <button id="riduci-chat" aria-label="Riduci o riapri la chat" title="Riduci o riapri la chat">▾</button>
+    <button id="chiudi-chat" aria-label="Chiudi">×</button>
+  </div>
   <ol id="messaggi"></ol>
   <form id="form-chat" autocomplete="off">
     <input id="testo-chat" maxlength="300" placeholder="Scrivi un messaggio…" enterkeyhint="send">

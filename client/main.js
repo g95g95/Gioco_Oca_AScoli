@@ -263,12 +263,85 @@ function riga(testo, classe, m) {
   lista.scrollTop = lista.scrollHeight;
   if (classe !== 'sistema' && !chatVisibile()) {
     nonLetti++;
-    $('non-letti').textContent = nonLetti;
-    $('non-letti').hidden = false;
+    $('non-letti').textContent = $('non-letti-testa').textContent = nonLetti;
+    $('non-letti').hidden = false; $('non-letti-testa').hidden = false;
   }
 }
 let nonLetti = 0;
-const chatVisibile = () => getComputedStyle($('chat')).display !== 'none';
+const telefono = matchMedia('(max-width: 860px)');
+const chatVisibile = () => getComputedStyle($('chat')).display !== 'none'
+  && (telefono.matches || !$('chat').classList.contains('ridotta'));
+function azzeraNonLetti() {
+  nonLetti = 0;
+  $('non-letti').hidden = true; $('non-letti-testa').hidden = true;
+}
+
+// --- chat riducibile e spostabile (su schermi larghi); posizione e stato restano nel browser
+const prefChat = (() => { try { return JSON.parse(localStorage.getItem('oca-chat') || '{}'); } catch { return {}; } })();
+const salvaPrefChat = () => { try { localStorage.setItem('oca-chat', JSON.stringify(prefChat)); } catch { /* pazienza */ } };
+function mettiChat() {
+  const c = $('chat');
+  c.classList.toggle('ridotta', !!prefChat.ridotta);
+  if (prefChat.x == null || telefono.matches) { c.style.left = c.style.top = c.style.right = c.style.bottom = ''; return; }
+  const r = c.getBoundingClientRect();           // sempre dentro la finestra, anche dopo un ridimensionamento
+  const x = Math.max(4, Math.min(innerWidth - r.width - 4, prefChat.x));
+  const y = Math.max(4, Math.min(innerHeight - r.height - 4, prefChat.y));
+  Object.assign(c.style, { left: x + 'px', top: y + 'px', right: 'auto', bottom: 'auto' });
+}
+function riduciChat(ridotta) {
+  const c = $('chat');
+  const prima = c.getBoundingClientRect();
+  prefChat.ridotta = ridotta;
+  c.classList.toggle('ridotta', ridotta);
+  if (prefChat.x != null) {                       // resta ferma dal lato dello schermo a cui e' piu' vicina
+    const dopo = c.getBoundingClientRect();
+    const aDestra = prima.left + prima.width / 2 > innerWidth / 2;
+    const inBasso = prima.top + prima.height / 2 > innerHeight / 2;
+    prefChat.x = aDestra ? prima.right - dopo.width : prima.left;
+    prefChat.y = inBasso ? prima.bottom - dopo.height : prima.top;
+  }
+  mettiChat();
+  salvaPrefChat();
+  if (!ridotta) { azzeraNonLetti(); $('messaggi').scrollTop = $('messaggi').scrollHeight; }
+}
+{
+  const testa = $('chat-testa');
+  let presa = null;
+  testa.addEventListener('pointerdown', (e) => {
+    if (telefono.matches || e.target.closest('button')) return;
+    const r = $('chat').getBoundingClientRect();
+    presa = { dx: e.clientX - r.left, dy: e.clientY - r.top, x0: e.clientX, y0: e.clientY, mosso: false };
+    testa.setPointerCapture(e.pointerId);
+  });
+  testa.addEventListener('pointermove', (e) => {
+    if (!presa) return;
+    if (Math.hypot(e.clientX - presa.x0, e.clientY - presa.y0) > 4) presa.mosso = true;
+    if (!presa.mosso) return;
+    testa.classList.add('trascino');
+    prefChat.x = e.clientX - presa.dx; prefChat.y = e.clientY - presa.dy;
+    mettiChat();
+  });
+  const lascia = () => {
+    if (!presa) return;
+    const mosso = presa.mosso;
+    presa = null;
+    testa.classList.remove('trascino');
+    if (mosso) {
+      const r = $('chat').getBoundingClientRect();
+      prefChat.x = r.left; prefChat.y = r.top;
+      salvaPrefChat();
+    } else if (prefChat.ridotta) riduciChat(false);  // un clic sulla barra ridotta la riapre
+  };
+  testa.addEventListener('pointerup', lascia);
+  testa.addEventListener('pointercancel', lascia);
+  testa.addEventListener('dblclick', (e) => {     // doppio clic: torna al suo posto, in basso a destra
+    if (e.target.closest('button')) return;
+    prefChat.x = prefChat.y = null; mettiChat(); salvaPrefChat();
+  });
+  $('riduci-chat').onclick = () => riduciChat(!prefChat.ridotta);
+  addEventListener('resize', mettiChat);
+  mettiChat();
+}
 
 function disegnaGiocatori() {
   const ul = $('lista-giocatori');
@@ -340,7 +413,7 @@ function aggiornaInterfaccia() {
   $('attesa').hidden = inGioco;
   $('giocatori').hidden = !inGioco;
   $('plancia').hidden = !inGioco;
-  $('chat').hidden = false;
+  if ($('chat').hidden) { $('chat').hidden = false; mettiChat(); }
   $('apri-chat').hidden = false;
   if (!inGioco) disegnaAttesa();
   disegnaGiocatori();
@@ -462,7 +535,7 @@ function ricevi(msg) {
     history.replaceState(null, '', '?s=' + msg.codice + (FERMO ? '&fermo' : ''));
     $('messaggi').replaceChildren();
     for (const m of msg.chat) riga('', '', m);
-    nonLetti = 0; $('non-letti').hidden = true;
+    azzeraNonLetti();
   } else if (msg.t === 'stato') {
     const primo = stanza === null;
     const eventi = msg.eventi || [];
@@ -579,7 +652,7 @@ $('form-chat').onsubmit = (e) => {
   if (t) manda({ t: 'chat', testo: t });
   $('testo-chat').value = '';
 };
-$('apri-chat').onclick = () => { $('chat').classList.add('aperta'); nonLetti = 0; $('non-letti').hidden = true; };
+$('apri-chat').onclick = () => { $('chat').classList.add('aperta'); azzeraNonLetti(); };
 $('chiudi-chat').onclick = () => $('chat').classList.remove('aperta');
 addEventListener('keydown', (e) => {
   if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && !$('tira').disabled) { e.preventDefault(); $('tira').click(); }

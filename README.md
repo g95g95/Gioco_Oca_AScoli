@@ -116,7 +116,7 @@ Chi organizza scrive il nome e preme **Crea una stanza**. Gli altri scrivono il 
 | In alto a sinistra | i giocatori, il loro sestiere, la casella su cui si trovano; il bordo dorato segna chi è di turno |
 | In basso al centro | i dadi e il bottone **Tira i dadi** (attivo solo quando tocca a te); la barra gialla è il tempo che ti resta |
 | In basso a sinistra | la scheda dell'ultima casella toccata: numero, nome e cosa succede |
-| A destra | la chat; le righe grigie al centro sono la cronaca della partita |
+| A destra | la chat; le righe grigie al centro sono la cronaca della partita. Si può **ridurre** e **spostare** (vedi sotto) |
 | Sul tabellone | le oche-pedina, ognuna con una freccia colorata sopra la testa; l'anello dorato segna chi deve tirare |
 
 **Comandi**
@@ -128,11 +128,15 @@ Chi organizza scrive il nome e preme **Crea una stanza**. Gli altri scrivono il 
 | Avvicinare e allontanare | rotella | pizzica con due dita |
 | Spostare la vista | trascina con il tasto destro | trascina con due dita |
 | Leggere una casella | passaci sopra con il mouse o cliccala | toccala |
+| Ridurre la chat a una barra | freccia **▾** sulla barra verde; per riaprirla, clic sulla barra | bottone **Chat** e **×** |
+| Spostare la chat | trascina la barra verde; doppio clic per rimetterla al suo posto | — |
 | Seguire la pedina che si muove | spunta **segui la pedina** (più sei vicino, più la segue) | — |
 
 **Cose da sapere**
 
 - I dadi li tira il **server**: nessuno può barare dal proprio browser.
+- Se la **chat copre il tabellone**, riducila o trascinala dove dà meno fastidio. Da ridotta mostra quanti messaggi
+  non hai letto. Posizione e stato restano memorizzati nel browser.
 - Se non tiri entro **45 secondi**, il server tira per te. Nel gioco dell'oca non ci sono scelte da fare,
   quindi non perdi nulla: serve solo a non bloccare gli altri.
 - Se ti cade la connessione o ricarichi la pagina, **rientri da solo** nella stessa stanza con la tua pedina.
