@@ -1,0 +1,40 @@
+{
+  "nome": "GiocoOcaAscoli",
+  "account": "ocaascoli-svc",
+  "preparazione": [
+    {
+      "comando": [
+        "C:\\Program Files\\Python312\\python.exe",
+        "-m",
+        "venv",
+        ".venv"
+      ],
+      "se_manca": ".venv\\Scripts\\python.exe"
+    },
+    {
+      "comando": [
+        ".venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.txt"
+      ]
+    }
+  ],
+  "programmi": [
+    {
+      "nome": "server",
+      "comando": [
+        ".venv\\Scripts\\python.exe",
+        "server\\server.py"
+      ],
+      "porta": 8796,
+      "controllo": "http://127.0.0.1:8796/salute",
+      "ambiente": {
+        "HOST": "127.0.0.1",
+        "PORT": "8796"
+      }
+    }
+  ]
+}
