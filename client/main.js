@@ -7,6 +7,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const $ = (id) => document.getElementById(id);
 const parametri = new URLSearchParams(location.search);
 const FERMO = parametri.has('fermo');          // per i test: niente ciclo di disegno
+// versione dei file, messa dal server nell'indirizzo di questo script: la riuso per gli altri file
+const VERSIONE = new URL(import.meta.url).searchParams.get('v') || '';
+const conVersione = (u) => (VERSIONE ? `${u}?v=${VERSIONE}` : u);
 const TOP = 0.13;                              // quota del piano delle caselle
 const attesa = (ms) => new Promise((r) => setTimeout(r, FERMO ? 0 : ms));
 
@@ -117,9 +120,9 @@ function postoSuCasella(n, posto = 0) {
 }
 
 async function caricaScena() {
-  board = await (await fetch('board.json')).json();
+  board = await (await fetch(conVersione('board.json'))).json();
   for (const c of board.caselle) caselle[c.n] = c;
-  const gltf = await new GLTFLoader().loadAsync('assets/tabellone.glb');
+  const gltf = await new GLTFLoader().loadAsync(conVersione('assets/tabellone.glb'));
   gltf.scene.traverse((o) => {
     if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
   });
@@ -704,6 +707,7 @@ function disegna() {
 function ciclo() { disegna(); requestAnimationFrame(ciclo); }
 
 $('nome').value = localStorage.getItem('oca-nome') || '';
+$('versione').textContent = VERSIONE ? 'versione ' + VERSIONE : '';
 if (parametri.get('s')) $('codice-in').value = parametri.get('s').toUpperCase().slice(0, 4);
 
 caricaScena().then(() => {

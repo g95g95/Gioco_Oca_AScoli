@@ -48,7 +48,14 @@ async def main():
             b = await r.json()
             assert len(b["caselle"]) == 63 and b["caselle"][0]["nome"] == "Città delle Stelle"
         async with s.get(base + "/") as r:
-            assert r.status == 200
+            html = await r.text()
+            v = server.versione()
+            assert r.status == 200 and f'main.js?v={v}' in html and f'style.css?v={v}' in html
+            assert r.headers["Cache-Control"] == "no-cache"
+        async with s.get(base + f"/main.js?v={v}") as r:      # nessuna copia vecchia: si ricontrolla sempre
+            assert r.status == 200 and r.headers["Cache-Control"] == "no-cache"
+        os.utime(os.path.join(server.CLIENT, "style.css"))    # un file toccato cambia la versione
+        assert server.versione() != v
         async with s.get(base + "/assets/tabellone.glb") as r:
             assert r.status == 200
 

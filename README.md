@@ -76,7 +76,7 @@ python3 server/server.py
 
 ### Controllare che funzioni
 
-Con il server acceso, **http://127.0.0.1:8080/salute** deve rispondere `{"ok": true, "stanze": 0}`.
+Con il server acceso, **http://127.0.0.1:8080/salute** deve rispondere qualcosa come `{"ok": true, "stanze": 0, "versione": "e01a8fe1"}`.
 
 ### Impostazioni
 
@@ -214,6 +214,10 @@ ingress:
 
 Il gioco parla con il server tramite **WebSocket** (una connessione che resta aperta tra browser e server, sul percorso `/ws`):
 Cloudflare Tunnel la inoltra senza impostazioni aggiuntive. Il server manda un segnale ogni 25 secondi per tenerla viva.
+
+Cloudflare, di suo, tiene una copia dei file `.css` e `.js` per alcune ore. Per questo il server risponde sempre
+con l'istruzione `Cache-Control: no-cache` (cioè "prima di riusare una copia, chiedimi se è ancora buona") e aggiunge
+la versione agli indirizzi dei file (`main.js?v=…`): dopo un `git pull` tutti vedono subito la versione nuova.
 
 ### 4.3 Cosa resta sul server
 
@@ -503,7 +507,7 @@ I messaggi sono in JSON (un formato di testo per scambiare dati), sul percorso `
 | `errore` | qualcosa non va (stanza inesistente, non è il tuo turno…) |
 | `sostituito` | la stessa persona ha aperto la stanza in un'altra scheda: questa smette di riconnettersi |
 
-Altri indirizzi utili: `/board.json` (le caselle con le posizioni) e `/salute` (controllo che il server sia vivo).
+Altri indirizzi utili: `/board.json` (le caselle con le posizioni) e `/salute` (controllo che il server sia vivo, con il numero di stanze aperte e la versione dei file).
 
 ### Limiti impostati
 
@@ -593,6 +597,7 @@ Non è ancora stato provato su Windows, dietro un vero Cloudflare Tunnel e su un
 | Gli amici non riescono a entrare dalla rete di casa | Avvia con `HOST=0.0.0.0` e autorizza Python nel firewall di Windows |
 | "Connessione persa, riprovo…" continuo dietro un proxy | Il proxy deve lasciar passare le connessioni WebSocket verso `/ws`. Cloudflare Tunnel lo fa da solo |
 | Voglio provare due giocatori dallo stesso PC | Usa due browser diversi o una finestra anonima: due schede dello stesso browser sono lo stesso giocatore |
+| Dopo un aggiornamento vedo ancora la versione vecchia | Non dovrebbe più succedere: il server mette la versione dei file nei loro indirizzi e chiede a browser e Cloudflare di non riusare copie vecchie. La versione che stai vedendo è scritta in piccolo sotto il bottone **Entra** e su `/salute`. Se serve, ricarica con `Ctrl+F5` |
 | "Stanza non trovata" | Il codice è sbagliato, oppure la stanza è rimasta vuota per 10 minuti o il server è stato riavviato |
 | `pip install bpy` non trova una versione | La tua versione di Python non è quella richiesta da `bpy`: vedi la [sezione 9](#9-modificare-tabellone-e-modelli-3d). Per giocare non serve |
 

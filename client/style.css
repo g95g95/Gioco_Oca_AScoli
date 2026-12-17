@@ -140,6 +140,7 @@ button { cursor: pointer; }
 #lista-attesa { list-style: none; padding: 0; margin: 16px 0; text-align: left; }
 #lista-attesa li { display: flex; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--trav2); }
 #lista-attesa li small { margin-left: auto; color: #8a7a66; }
+.versione { margin: 8px 0 0; font-size: 11px; color: #a89a86; }
 .coppa { font-size: 54px; line-height: 1; margin-bottom: 6px; }
 #carica { position: fixed; left: 50%; top: 50%; transform: translate(-50%, 80px); z-index: 11; font: italic 14px var(--serif); color: #6b5b49; }
 

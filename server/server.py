@@ -10,6 +10,7 @@ quando una stanza si svuota sparisce, chat compresa. Niente database.
 Variabili d'ambiente: HOST (default 127.0.0.1), PORT (default 8080).
 """
 import asyncio
+import hashlib
 import json
 import os
 import secrets
@@ -337,8 +338,38 @@ async def chiusura(app):
 
 
 # -------------------------------------------------------------------- http
+def versione():
+    """Impronta dei file del client: cambia appena cambia un file.
+
+    Finisce negli indirizzi di stile e script (style.css?v=...), cosi' dopo un aggiornamento
+    ne' il browser ne' Cloudflare possono servire una copia vecchia.
+    """
+    h = hashlib.sha1()
+    for cartella, sotto, files in os.walk(CLIENT):
+        sotto.sort()
+        for f in sorted(files):
+            st = os.stat(os.path.join(cartella, f))
+            h.update(f"{os.path.relpath(os.path.join(cartella, f), CLIENT)}:{st.st_size}:{st.st_mtime_ns}".encode())
+    return h.hexdigest()[:8]
+
+
 async def index(request):
-    return web.FileResponse(os.path.join(CLIENT, "index.html"), headers={"Cache-Control": "no-cache"})
+    v = versione()
+    with open(os.path.join(CLIENT, "index.html"), encoding="utf-8") as f:
+        html = f.read()
+    html = (html.replace('href="style.css"', f'href="style.css?v={v}"')
+                .replace('src="main.js"', f'src="main.js?v={v}"')
+                .replace("</head>", f'<meta name="versione" content="{v}">\n</head>'))
+    return web.Response(text=html, content_type="text/html", headers={"Cache-Control": "no-cache"})
+
+
+@web.middleware
+async def niente_copie_vecchie(request, handler):
+    """Ogni risposta dice a browser e proxy di ricontrollare col server prima di riusare una copia."""
+    risposta = await handler(request)
+    if not isinstance(risposta, web.WebSocketResponse) and "Cache-Control" not in risposta.headers:
+        risposta.headers["Cache-Control"] = "no-cache"
+    return risposta
 
 
 async def board_json(request):
@@ -346,11 +377,11 @@ async def board_json(request):
 
 
 async def salute(request):
-    return web.json_response(dict(ok=True, stanze=len(stanze)))
+    return web.json_response(dict(ok=True, stanze=len(stanze), versione=versione()))
 
 
 def crea_app():
-    app = web.Application()
+    app = web.Application(middlewares=[niente_copie_vecchie])
     app.router.add_get("/", index)
     app.router.add_get("/board.json", board_json)
     app.router.add_get("/salute", salute)
