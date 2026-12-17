@@ -153,7 +153,7 @@ function creaPedina(posto) {
   const bordo = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.27, 4).rotateX(Math.PI),
     new THREE.MeshBasicMaterial({ color: s.colori[1], side: THREE.BackSide }));
   freccia.add(bordo);
-  freccia.position.y = 0.95;
+  freccia.position.y = 0.8;
   freccia.name = 'freccia';
   g.add(freccia);
   scene.add(g);
@@ -478,10 +478,10 @@ async function anima(eventi) {
       await attesa(350);
     } else if (e.t === 'mossa' && p) {
       daSeguire = p.gruppo;
-      if (e.perche === 'dadi' || e.perche === 'oca') {
-        if (e.perche === 'oca') {
-          avviso(`Oca! ${nome} avanza ancora di ${somma}`);
-          riga(`Oca! ${nome} avanza ancora di ${somma}`, 'sistema');
+      if (e.perche === 'dadi' || e.perche === 'picchio') {
+        if (e.perche === 'picchio') {
+          avviso(`Picchio! ${nome} avanza ancora di ${somma}`);
+          riga(`Picchio! ${nome} avanza ancora di ${somma}`, 'sistema');
           await attesa(450);
         }
         for (const n of e.percorso) {
@@ -692,7 +692,7 @@ function disegna() {
   if (anello.visible) anello.scale.setScalar(1.3 + 0.15 * Math.sin(t / 250));
   for (const p of pedine.values()) {
     const f = p.gruppo.getObjectByName('freccia');
-    f.position.y = 0.95 + 0.05 * Math.sin(t / 300 + p.posto);
+    f.position.y = 0.8 + 0.05 * Math.sin(t / 300 + p.posto);
     f.rotation.y = t / 900;
   }
   if (scadenza && stanza?.stato === 'gioco') {

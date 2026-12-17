@@ -5,7 +5,7 @@
 
 Scrive client/assets/tabellone.glb (per il gioco) e blender/tabellone.blend
 (da aprire in Blender per ritoccare i modelli a mano).
-Ogni casella e' un oggetto "cNN"; la pedina-oca e' l'oggetto "pedina".
+Ogni casella e' un oggetto "cNN"; la pedina-picchio e' l'oggetto "pedina".
 """
 import os
 import sys
@@ -25,8 +25,8 @@ TOP = 0.13                        # quota del piano delle caselle
 
 
 def colore_casella(c):
-    if c["tipo"] == "oca":
-        return "t_oca"
+    if c["tipo"] == "picchio":
+        return "t_picchio"
     if c["tipo"] == "tradizione":
         return "t_trad"
     if c["effetto"] == "dadi":
@@ -78,7 +78,7 @@ def build(solo=None):
     b.finish("tavolo")
 
     b = Builder()
-    b.oca(1.0, "ped_corpo", "ped_banda")
+    b.picchio(1.0, "ped_corpo", "ped_banda", banda="ped_banda")
     b.finish("pedina")
     return caselle
 

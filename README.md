@@ -4,6 +4,9 @@ Il gioco dell'oca classico (63 caselle, due dadi) ambientato ad Ascoli Piceno: s
 Città delle Stelle e si arriva in Piazza del Popolo. Si gioca online in più persone, ognuno dal suo browser,
 con stanze a codice, chat temporanea e un tabellone 3D modellato con la libreria Python di Blender.
 
+**Qui le oche sono picchi.** Al posto dell'oca c'è il picchio, l'uccello sacro dei Piceni: sono picchi le pedine
+e sono picchi le tredici caselle che nel gioco classico fanno ripetere il tiro. Le regole restano quelle di sempre.
+
 ![Il tabellone](docs/img/tabellone.jpg)
 
 **Si installa e si gioca subito:**
@@ -101,7 +104,7 @@ Chi organizza scrive il nome e preme **Crea una stanza**. Gli altri scrivono il 
 ![La stanza d'attesa](docs/img/ui-stanza.jpg)
 
 - **Copia il link d'invito** e mandalo a chi deve giocare.
-- A ogni giocatore viene assegnato un **sestiere** della Quintana, che dà i colori alla sua oca.
+- A ogni giocatore viene assegnato un **sestiere** della Quintana, che dà i colori al suo picchio.
 - I giocatori sono **da 2 a 6**. Chi arriva quando i posti sono finiti, o a partita già iniziata, entra come
   **spettatore**: vede tutto e può scrivere in chat.
 - Solo chi ha creato la stanza (l'**host**) vede il bottone **Avvia la partita**.
@@ -117,7 +120,7 @@ Chi organizza scrive il nome e preme **Crea una stanza**. Gli altri scrivono il 
 | In basso al centro | i dadi e il bottone **Tira i dadi** (attivo solo quando tocca a te); la barra gialla è il tempo che ti resta |
 | In basso a sinistra | la scheda dell'ultima casella toccata: numero, nome e cosa succede |
 | A destra | la chat; le righe grigie al centro sono la cronaca della partita. Si può **ridurre** e **spostare** (vedi sotto) |
-| Sul tabellone | le oche-pedina, ognuna con una freccia colorata sopra la testa; l'anello dorato segna chi deve tirare |
+| Sul tabellone | i picchi-pedina, ognuno con una freccia colorata sopra la testa; l'anello dorato segna chi deve tirare |
 
 **Comandi**
 
@@ -233,19 +236,22 @@ Dove le fonti non sono d'accordo, la scelta fatta è indicata.
 - L'ordine dei turni è quello di ingresso nella stanza.
 - Vince chi arriva per primo **esattamente** sulla **63**, Piazza del Popolo.
 
-> **Perché due dadi.** Il gioco è costruito sul numero 9: le oche sono disposte ogni nove caselle e 63 è 7 × 9.
+> **Perché due dadi.** Il gioco è costruito sul numero 9: i picchi (le oche del gioco classico) sono disposti ogni nove caselle e 63 è 7 × 9.
 > Con due dadi il 9 esce spesso, e buona parte delle regole speciali serve proprio a gestirlo.
 
-### 5.2 Le oche: si ripete il tiro
+### 5.2 I picchi: si ripete il tiro
 
-<img src="docs/img/caselle/c05.jpg" width="240" alt="Casella dell'oca">
+<img src="docs/img/caselle/c05.jpg" width="240" alt="Casella del picchio">
 
-Le caselle **5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 e 59** hanno un'oca. Chi ci arriva **avanza di nuovo
-dello stesso numero** appena tirato, senza ritirare i dadi. Se finisce su un'altra oca, ripete ancora.
+Sono le caselle che nel gioco classico hanno l'oca. Qui c'è un **picchio**: secondo la tradizione fu un picchio,
+uccello sacro, a guidare la migrazione dei Piceni fino a queste terre, e allo stesso modo fa strada a chi gli capita accanto.
 
-> **Esempio.** Sei sulla 10 e fai 4: arrivi sulla 14 (oca), avanzi di altri 4 fino alla 18 (oca), e di altri 4 fino alla 22.
+Le caselle sono **5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54 e 59**. Chi ci arriva **avanza di nuovo
+dello stesso numero** appena tirato, senza ritirare i dadi. Se finisce su un altro picchio, ripete ancora.
+
+> **Esempio.** Sei sulla 10 e fai 4: arrivi sulla 14 (picchio), avanzi di altri 4 fino alla 18 (picchio), e di altri 4 fino alla 22.
 >
-> **Come sono disposte.** Sono due file che avanzano di 9 in 9: una parte dalla 5 (5, 14, 23, 32, 41, 50, 59)
+> **Come sono disposti.** Sono due file che avanzano di 9 in 9: una parte dalla 5 (5, 14, 23, 32, 41, 50, 59)
 > e una dalla 9 (9, 18, 27, 36, 45, 54).
 
 ### 5.3 Il primo tiro da 9
@@ -255,8 +261,8 @@ Se il **primo tiro** della partita di un giocatore fa 9:
 - con **6 + 3** va subito alla **26** (Loggia dei Mercanti);
 - con **5 + 4** va subito alla **53** (Campo Squarcia).
 
-> **Perché esiste.** Senza questa regola, un 9 al primo tiro porterebbe sulla 9, che è un'oca: altri 9 fino alla 18,
-> che è un'oca, e così via per 27, 36, 45, 54 fino alla 63. Vittoria immediata al primo lancio.
+> **Perché esiste.** Senza questa regola, un 9 al primo tiro porterebbe sulla 9, che è un picchio: altri 9 fino alla 18,
+> che è un picchio, e così via per 27, 36, 45, 54 fino alla 63. Vittoria immediata al primo lancio.
 > Le caselle 26 e 53 sulle tavole antiche sono infatti disegnate con due dadi.
 >
 > Vale **solo per il primo tiro**. Un 9 più avanti nella partita è un tiro normale.
@@ -286,8 +292,8 @@ Sulla 63 bisogna arrivare **con il numero esatto**. Se il tiro è troppo alto, a
 
 Tornando indietro valgono comunque le caselle speciali:
 
-- se rimbalzi su un'**oca**, continui **all'indietro** dello stesso tiro.
-  *Esempio: dalla 61 con un 6 arrivi alla 63, torni indietro fino alla 59 (oca) e arretri di altri 6, fino alla 53.*
+- se rimbalzi su un **picchio**, continui **all'indietro** dello stesso tiro.
+  *Esempio: dalla 61 con un 6 arrivi alla 63, torni indietro fino alla 59 (picchio) e arretri di altri 6, fino alla 53.*
 - se rimbalzi sulla **58**, torni alla 1.
   *Esempio: dalla 60 con un 8 arrivi alla 63 e torni indietro di 5, proprio sul Dito del Diavolo.*
 
@@ -306,14 +312,14 @@ Su una casella sta **una sola pedina**. Se arrivi su una casella occupata, chi c
 ### 5.7 Le caselle senza effetti
 
 Le altre caselle non fanno nulla: sono i **luoghi** di Ascoli e dintorni (fondo chiaro) e le dieci **tradizioni**
-(fondo verde): olive all'ascolana, il Picchio, il travertino, il Rosso Piceno, la Quintana, Cecco d'Ascoli,
+(fondo verde): olive all'ascolana, cremini fritti, il travertino, il Rosso Piceno, la Quintana, Cecco d'Ascoli,
 le Cento Torri, il Carnevale, Sant'Emidio e l'anisetta. Hanno una scheda da leggere e basta.
 
 ### 5.8 I colori delle caselle
 
 | Colore del fondo | Tipo |
 |---|---|
-| giallo | oca: ripeti il tiro |
+| giallo | picchio: ripeti il tiro |
 | rosato | casella speciale con un effetto (ponte, locanda, pozzo, labirinto, prigione, scheletro) |
 | azzurro | caselle dei dadi (26 e 53) |
 | verde chiaro | tradizione, nessun effetto |
@@ -338,7 +344,7 @@ e al turno dopo un 10 porta dritti alla 63. La più lunga uscita nella simulazio
 
 ## 6. Le 63 caselle
 
-40 luoghi, 13 oche e 10 tradizioni. Il percorso è una spirale: le caselle da 1 a 36 fanno il giro esterno,
+40 luoghi, 13 picchi e 10 tradizioni. Il percorso è una spirale: le caselle da 1 a 36 fanno il giro esterno,
 quelle da 37 a 62 il giro interno, la 63 è la piazza al centro. Si parte dalla periferia e si finisce nel salotto della città.
 
 ![L'angolo della partenza](docs/img/dettaglio-partenza.jpg)
@@ -350,61 +356,61 @@ quelle da 37 a 62 il giro interno, la 63 è la piazza al centro. Si parte dalla 
 | **2** | <img src="docs/img/caselle/c02.jpg" width="130" alt="L'Oasi"> | L'Oasi | luogo | — | Spesa fatta. Il carrello con la ruota storta, come sempre, è toccato a te. |
 | **3** | <img src="docs/img/caselle/c03.jpg" width="130" alt="Monticelli"> | Monticelli | luogo | — | Il quartiere più popoloso della città: palazzi, viali e rotonde. |
 | **4** | <img src="docs/img/caselle/c04.jpg" width="130" alt="Olive all'ascolana"> | Olive all'ascolana | tradizione | — | Ripiene, impanate e fritte. Una tira l'altra: nessun effetto, solo fame. |
-| **5** | <img src="docs/img/caselle/c05.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **5** | <img src="docs/img/caselle/c05.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **6** | <img src="docs/img/caselle/c06.jpg" width="130" alt="Ponte Romano di Solestà"> | Ponte Romano di Solestà | luogo | **vai alla 12** | Il ponte romano sul Tronto ti porta dritto oltre il fiume: vai alla casella 12. |
 | **7** | <img src="docs/img/caselle/c07.jpg" width="130" alt="Castel Folignano"> | Castel Folignano | luogo | — | Il vecchio borgo in collina, con Ascoli tutta sotto gli occhi. |
 | **8** | <img src="docs/img/caselle/c08.jpg" width="130" alt="Villa Pigna"> | Villa Pigna | luogo | — | La villa rossa con le colonne bianche che dà il nome alla frazione di Folignano. |
-| **9** | <img src="docs/img/caselle/c09.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **9** | <img src="docs/img/caselle/c09.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **10** | <img src="docs/img/caselle/c10.jpg" width="130" alt="Stadio Cino e Lillo Del Duca"> | Stadio Cino e Lillo Del Duca | luogo | — | Casa dell'Ascoli. Sciarpa bianconera al collo e si canta. |
-| **11** | <img src="docs/img/caselle/c11.jpg" width="130" alt="Il Picchio"> | Il Picchio | tradizione | — | L'uccello sacro dei Piceni, che guidò la migrazione fin qui. Oggi è anche il soprannome dell'Ascoli. |
+| **11** | <img src="docs/img/caselle/c11.jpg" width="130" alt="Cremini fritti"> | Cremini fritti | tradizione | — | Cubetti di crema fritta: nel fritto misto all'ascolana fanno coppia con le olive. |
 | **12** | <img src="docs/img/caselle/c12.jpg" width="130" alt="Tempietto di Sant'Emidio Rosso"> | Tempietto di Sant'Emidio Rosso | luogo | — | L'ottagono rosso di Borgo Solestà, sul luogo dove la tradizione pone il martirio del patrono. |
 | **13** | <img src="docs/img/caselle/c13.jpg" width="130" alt="Porta Maggiore e Ponte Maggiore"> | Porta Maggiore e Ponte Maggiore | luogo | — | L'ingresso da est: si passa il Castellano e si entra in città. |
-| **14** | <img src="docs/img/caselle/c14.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **14** | <img src="docs/img/caselle/c14.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **15** | <img src="docs/img/caselle/c15.jpg" width="130" alt="Campo Parignano"> | Campo Parignano | luogo | — | Il quartiere oltre il Tronto, a nord del centro storico. |
 | **16** | <img src="docs/img/caselle/c16.jpg" width="130" alt="Mozzano"> | Mozzano | luogo | — | Su per la Salaria, dove la valle del Tronto si stringe. |
 | **17** | <img src="docs/img/caselle/c17.jpg" width="130" alt="Travertino"> | Travertino | tradizione | — | La pietra chiara con cui è costruita mezza Ascoli. Accarezzala, porta bene. |
-| **18** | <img src="docs/img/caselle/c18.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **18** | <img src="docs/img/caselle/c18.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **19** | <img src="docs/img/caselle/c19.jpg" width="130" alt="Caffè Meletti"> | Caffè Meletti | luogo | **fermo 1 turno** | Un'anisetta con la mosca sotto i portici, e ti dimentichi della partita: fermo un turno. |
 | **20** | <img src="docs/img/caselle/c20.jpg" width="130" alt="Castel Trosino"> | Castel Trosino | luogo | — | Il borgo sullo sperone di travertino sopra il Castellano, con la sua necropoli longobarda. |
 | **21** | <img src="docs/img/caselle/c21.jpg" width="130" alt="Colle San Marco"> | Colle San Marco | luogo | — | Il pianoro sopra la città: pini, prati e la memoria della Resistenza ascolana. |
 | **22** | <img src="docs/img/caselle/c22.jpg" width="130" alt="Eremo di San Marco"> | Eremo di San Marco | luogo | — | La facciata incastonata nella parete di roccia, a guardare Ascoli dall'alto. |
-| **23** | <img src="docs/img/caselle/c23.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **23** | <img src="docs/img/caselle/c23.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **24** | <img src="docs/img/caselle/c24.jpg" width="130" alt="Rosso Piceno"> | Rosso Piceno | tradizione | — | Un calice di Rosso Piceno Superiore. Alla salute! |
 | **25** | <img src="docs/img/caselle/c25.jpg" width="130" alt="Ponte di Cecco"> | Ponte di Cecco | luogo | — | La leggenda vuole che Cecco d'Ascoli l'abbia costruito in una notte con l'aiuto del diavolo. |
 | **26** | <img src="docs/img/caselle/c26.jpg" width="130" alt="Loggia dei Mercanti"> | Loggia dei Mercanti | luogo | **arrivo del primo tiro 6 + 3** | Sotto la loggia si facevano affari: qui si arriva subito se il primo tiro è 6 + 3. |
-| **27** | <img src="docs/img/caselle/c27.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **27** | <img src="docs/img/caselle/c27.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **28** | <img src="docs/img/caselle/c28.jpg" width="130" alt="Cartiera Papale"> | Cartiera Papale | luogo | — | Mulini e cartiera sul Castellano: qui l'acqua del fiume ha lavorato per secoli. |
 | **29** | <img src="docs/img/caselle/c29.jpg" width="130" alt="Porta Tufilla"> | Porta Tufilla | luogo | — | La porta sul Tronto che dà il nome a uno dei sei sestieri. |
 | **30** | <img src="docs/img/caselle/c30.jpg" width="130" alt="La Quintana"> | La Quintana | tradizione | — | Lancia in resta contro il Moro: a luglio e ad agosto la città torna nel Medioevo. |
 | **31** | <img src="docs/img/caselle/c31.jpg" width="130" alt="Chiostro Maggiore di San Francesco"> | Chiostro Maggiore di San Francesco | luogo | **fermo finché arriva un altro** | Sei finito nel pozzo del chiostro: resti qui finché un altro giocatore non capita sulla casella e prende il tuo posto. |
-| **32** | <img src="docs/img/caselle/c32.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **32** | <img src="docs/img/caselle/c32.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **33** | <img src="docs/img/caselle/c33.jpg" width="130" alt="Sant'Emidio alle Grotte"> | Sant'Emidio alle Grotte | luogo | — | La facciata barocca davanti alla grotta dove fu sepolto il patrono. |
 | **34** | <img src="docs/img/caselle/c34.jpg" width="130" alt="Porta Gemina"> | Porta Gemina | luogo | — | La porta romana a due fornici: da qui la Salaria entrava in città. |
 | **35** | <img src="docs/img/caselle/c35.jpg" width="130" alt="Teatro Romano"> | Teatro Romano | luogo | — | La cavea ai piedi del Colle dell'Annunziata. |
-| **36** | <img src="docs/img/caselle/c36.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **36** | <img src="docs/img/caselle/c36.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **37** | <img src="docs/img/caselle/c37.jpg" width="130" alt="Cecco d'Ascoli"> | Cecco d'Ascoli | tradizione | — | Poeta, medico e astrologo, autore dell'Acerba. Finì sul rogo a Firenze nel 1327. |
 | **38** | <img src="docs/img/caselle/c38.jpg" width="130" alt="Fortezza Pia"> | Fortezza Pia | luogo | — | In cima al colle: da quassù si controlla tutta la città. |
 | **39** | <img src="docs/img/caselle/c39.jpg" width="130" alt="Colle dell'Annunziata"> | Colle dell'Annunziata | luogo | — | Il parco, l'ex convento e la vista più bella sui tetti di Ascoli. |
 | **40** | <img src="docs/img/caselle/c40.jpg" width="130" alt="Torri Gemelle e Sant'Agostino"> | Torri Gemelle e Sant'Agostino | luogo | — | Due torri medievali una accanto all'altra, a due passi da Sant'Agostino. |
-| **41** | <img src="docs/img/caselle/c41.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **41** | <img src="docs/img/caselle/c41.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **42** | <img src="docs/img/caselle/c42.jpg" width="130" alt="Rua delle Stelle"> | Rua delle Stelle | luogo | **torna alla 39** | Ti sei perso tra le rue lungo il Tronto: torni alla casella 39. |
 | **43** | <img src="docs/img/caselle/c43.jpg" width="130" alt="Le Cento Torri"> | Le Cento Torri | tradizione | — | Nel Medioevo le torri gentilizie erano così tante da dare il soprannome alla città. |
 | **44** | <img src="docs/img/caselle/c44.jpg" width="130" alt="Torre degli Ercolani e Palazzetto Longobardo"> | Torre degli Ercolani e Palazzetto Longobardo | luogo | — | Una delle torri gentilizie più alte rimaste in piedi, con il suo palazzetto. |
-| **45** | <img src="docs/img/caselle/c45.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **45** | <img src="docs/img/caselle/c45.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **46** | <img src="docs/img/caselle/c46.jpg" width="130" alt="Piazza Ventidio Basso"> | Piazza Ventidio Basso | luogo | — | La piazza di Santi Vincenzo e Anastasio, con la facciata a riquadri. |
 | **47** | <img src="docs/img/caselle/c47.jpg" width="130" alt="Teatro Ventidio Basso"> | Teatro Ventidio Basso | luogo | — | Il teatro ottocentesco della città: silenzio in sala, si alza il sipario. |
 | **48** | <img src="docs/img/caselle/c48.jpg" width="130" alt="Carnevale di Ascoli"> | Carnevale di Ascoli | tradizione | — | Macchiette e gruppi mascherati in piazza: oggi si ride di tutti, anche di te. |
 | **49** | <img src="docs/img/caselle/c49.jpg" width="130" alt="Piazza Arringo"> | Piazza Arringo | luogo | — | La piazza più antica, con le due fontane e i palazzi del potere civile e religioso. |
-| **50** | <img src="docs/img/caselle/c50.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **50** | <img src="docs/img/caselle/c50.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **51** | <img src="docs/img/caselle/c51.jpg" width="130" alt="Cattedrale di Sant'Emidio"> | Cattedrale di Sant'Emidio | luogo | — | Il Duomo: in cripta riposa il patrono, sull'altare il polittico di Carlo Crivelli. |
 | **52** | <img src="docs/img/caselle/c52.jpg" width="130" alt="Forte Malatesta"> | Forte Malatesta | luogo | **fermo finché arriva un altro** | Il forte è stato a lungo un carcere, e adesso tocca a te: resti dentro finché un altro giocatore non prende il tuo posto. |
 | **53** | <img src="docs/img/caselle/c53.jpg" width="130" alt="Campo Squarcia"> | Campo Squarcia | luogo | **arrivo del primo tiro 5 + 4** | Il campo dei giochi della Quintana: qui si arriva subito se il primo tiro è 5 + 4. |
-| **54** | <img src="docs/img/caselle/c54.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **54** | <img src="docs/img/caselle/c54.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **55** | <img src="docs/img/caselle/c55.jpg" width="130" alt="Sant'Emidio"> | Sant'Emidio | tradizione | — | Il patrono che protegge dai terremoti. Si festeggia il 5 agosto. |
 | **56** | <img src="docs/img/caselle/c56.jpg" width="130" alt="Battistero di San Giovanni"> | Battistero di San Giovanni | luogo | — | Base quadrata e tamburo ottagonale, accanto al Duomo. |
 | **57** | <img src="docs/img/caselle/c57.jpg" width="130" alt="Palazzo dell'Arengo"> | Palazzo dell'Arengo | luogo | — | Il palazzo comunale, con la Pinacoteca Civica al piano nobile. |
 | **58** | <img src="docs/img/caselle/c58.jpg" width="130" alt="Dito del Diavolo"> | Dito del Diavolo | luogo | **torna alla 1** | Il pinnacolo di roccia di Colle San Marco porta male: si ricomincia dalla casella 1. |
-| **59** | <img src="docs/img/caselle/c59.jpg" width="130" alt="Oca"> | Oca | oca | **ripeti il tiro** | Oca! Avanzi ancora dello stesso tiro. |
+| **59** | <img src="docs/img/caselle/c59.jpg" width="130" alt="Picchio"> | Picchio | picchio | **ripeti il tiro** | Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, fa strada anche a te: avanzi ancora dello stesso tiro. |
 | **60** | <img src="docs/img/caselle/c60.jpg" width="130" alt="Anisetta"> | Anisetta | tradizione | — | Il liquore all'anice di Ascoli. Tradizione vuole che si beva con un chicco di caffè: la mosca. |
 | **61** | <img src="docs/img/caselle/c61.jpg" width="130" alt="Chiesa di San Francesco"> | Chiesa di San Francesco | luogo | — | La grande chiesa gotica che chiude Piazza del Popolo, con le sue torri esagonali. |
 | **62** | <img src="docs/img/caselle/c62.jpg" width="130" alt="Palazzo dei Capitani del Popolo"> | Palazzo dei Capitani del Popolo | luogo | — | Manca un passo. La torre merlata ti guarda dall'alto. |
@@ -417,17 +423,17 @@ I modelli sono stilizzazioni riconoscibili in pochi poligoni, non riproduzioni i
 
 ## 7. Le pedine e i sestieri
 
-Le pedine sono oche. Ogni giocatore prende, in ordine di ingresso, uno dei sei sestieri della Quintana:
-il primo colore è il corpo dell'oca, il secondo il foulard.
+Le pedine sono picchi. Ogni giocatore prende, in ordine di ingresso, uno dei sei sestieri della Quintana:
+il primo colore è il corpo del picchio, il secondo la calotta sulla testa e la base.
 
-| Posto | Sestiere | Colori del sestiere | Oca |
+| Posto | Sestiere | Colori del sestiere | Picchio |
 |---|---|---|---|
-| 1 | Porta Maggiore | nero e verde | nera, foulard verde |
-| 2 | Porta Romana | rosso e azzurro | azzurra, foulard rosso |
-| 3 | Porta Solestà | giallo e blu | gialla, foulard blu |
-| 4 | Porta Tufilla | rosso e nero | rossa, foulard nero |
-| 5 | Piazzarola | bianco e rosso | bianca, foulard rosso |
-| 6 | Sant'Emidio | rosso e verde | verde, foulard rosso |
+| 1 | Porta Maggiore | nero e verde | nero, calotta verde |
+| 2 | Porta Romana | rosso e azzurro | azzurro, calotta rossa |
+| 3 | Porta Solestà | giallo e blu | giallo, calotta blu |
+| 4 | Porta Tufilla | rosso e nero | rosso, calotta nera |
+| 5 | Piazzarola | bianco e rosso | bianco, calotta rossa |
+| 6 | Sant'Emidio | rosso e verde | verde, calotta rossa |
 
 Per distinguere bene le sei pedine sul tabellone, tra i due colori di ogni sestiere è stato scelto come corpo
 quello che non è già usato da un altro. I colori si cambiano in `server/board.py` (lista `SESTIERI`).
@@ -516,7 +522,7 @@ Tutto sta in `server/board.py`. Ogni casella è una riga:
 ```
 
 cioè numero, tipo (`_L` luogo, `_T` tradizione), nome, nome del modello 3D, effetto e testo della scheda.
-Le posizioni delle oche e delle caselle speciali sono quelle della regola classica: spostarle cambia il gioco.
+Le posizioni dei picchi e delle caselle speciali sono quelle della regola classica: spostarle cambia il gioco.
 
 Dopo aver cambiato nomi o testi aggiorna anche la tabella di questo README: `python tools/tabella.py`.
 
@@ -548,7 +554,7 @@ questo tabellone è stato generato con **bpy 5.3.1 su Python 3.13**. Lo script r
 ### Ritoccare a mano in Blender
 
 Apri `blender/tabellone.blend` con Blender 5.3 o successivo, modifica, poi *File → Export → glTF 2.0 (.glb)* sopra
-`client/assets/tabellone.glb`. Non rinominare gli oggetti: il gioco cerca `c01` … `c63` (le caselle) e `pedina` (l'oca).
+`client/assets/tabellone.glb`. Non rinominare gli oggetti: il gioco cerca `c01` … `c63` (le caselle) e `pedina` (il picchio).
 Attenzione: rilanciando `build.py` i ritocchi a mano vengono sovrascritti.
 
 ### Rifare le foto di questo README
@@ -565,7 +571,7 @@ python tests/test_game.py      # le regole, caso per caso, più 4000 partite sim
 python tests/test_server.py    # una partita completa via WebSocket contro il server vero
 ```
 
-Il primo controlla ogni regola della [sezione 5](#5-le-regole-spiegate) con tiri decisi a mano (primo tiro, oche, ponte,
+Il primo controlla ogni regola della [sezione 5](#5-le-regole-spiegate) con tiri decisi a mano (primo tiro, picchi, ponte,
 locanda, pozzo, prigione, labirinto, scheletro, rimbalzo, scambio, tutti bloccati, disconnessione) e poi verifica che
 migliaia di partite a caso finiscano sempre, senza mai due pedine sulla stessa casella. Il secondo prova stanze,
 chat, permessi dell'host, riconnessione, seconda scheda dello stesso giocatore, rivincita e tiro automatico.
@@ -594,7 +600,7 @@ Non è ancora stato provato su Windows, dietro un vero Cloudflare Tunnel e su un
 
 **Regole**
 
-- [Game of the Goose](https://en.wikipedia.org/wiki/Game_of_the_Goose), Wikipedia: caselle delle oche, caselle speciali, primo tiro, casella occupata.
+- [Game of the Goose](https://en.wikipedia.org/wiki/Game_of_the_Goose), Wikipedia: caselle delle oche (qui i picchi), caselle speciali, primo tiro, casella occupata.
 - [The Game of Goose](https://www.tradgames.org.uk/games/game-of-goose.htm), The Online Guide to Traditional Games: elenco delle caselle e regola del primo tiro.
 - [Testo d'esame con le regole classiche](https://neverlang.di.unimi.it/didattica/lab_di_informatica_generale/testo-feb2009.pdf), Università di Milano: versione italiana con posta, locanda da tre turni, rimbalzo sull'arrivo.
 

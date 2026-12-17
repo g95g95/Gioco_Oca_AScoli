@@ -12,7 +12,7 @@ import board  # noqa: E402
 
 EFFETTI = {
     None: "—",
-    "oca": "ripeti il tiro",
+    "picchio": "ripeti il tiro",
     "ponte": "vai alla 12",
     "locanda": "fermo 1 turno",
     "pozzo": "fermo finché arriva un altro",
@@ -21,7 +21,7 @@ EFFETTI = {
     "scheletro": "torna alla 1",
     "arrivo": "vittoria",
 }
-TIPI = {"luogo": "luogo", "oca": "oca", "tradizione": "tradizione"}
+TIPI = {"luogo": "luogo", "picchio": "picchio", "tradizione": "tradizione"}
 
 
 def tabella():

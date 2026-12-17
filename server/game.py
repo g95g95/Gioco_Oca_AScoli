@@ -5,8 +5,9 @@ cosi' si puo' testare con tiri decisi a mano.
 
 Regole applicate
 - Si parte fuori dal tabellone (posizione 0) e si avanza della somma dei dadi.
-- Oche (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59): si ripete lo
-  stesso movimento, nella direzione in cui si stava andando.
+- Picchi, cioe' le caselle dell'oca del gioco classico (5, 9, 14, 18, 23, 27,
+  32, 36, 41, 45, 50, 54, 59): si ripete lo stesso movimento, nella direzione
+  in cui si stava andando.
 - Primo tiro uguale a 9: con 6+3 si va alla 26, con 5+4 alla 53.
 - 6 ponte -> 12; 19 locanda -> fermo 1 turno; 31 pozzo e 52 prigione ->
   fermo finche' un altro giocatore non arriva sulla casella;
@@ -17,7 +18,7 @@ Regole applicate
   vengono liberati (altrimenti la partita non finirebbe mai).
 """
 
-from board import OCHE, ARRIVO
+from board import PICCHI, ARRIVO
 
 PONTE, PONTE_A = 6, 12
 LOCANDA = 19
@@ -104,13 +105,13 @@ class Game:
             pos, verso, percorso = self._cammina(p.pos, somma, 1)
             ev.append(dict(t="mossa", g=pid, da=p.pos, a=pos, perche="dadi", percorso=percorso))
             p.pos = pos
-            for _ in range(40):  # limite di sicurezza sulle catene di oche
-                if p.pos == ARRIVO or p.pos not in OCHE:
+            for _ in range(40):  # limite di sicurezza sulle catene di picchi
+                if p.pos == ARRIVO or p.pos not in PICCHI:
                     break
                 pos, verso, percorso = self._cammina(p.pos, somma, verso)
                 if not percorso:
                     break
-                ev.append(dict(t="mossa", g=pid, da=p.pos, a=pos, perche="oca", percorso=percorso))
+                ev.append(dict(t="mossa", g=pid, da=p.pos, a=pos, perche="picchio", percorso=percorso))
                 p.pos = pos
             salto = {PONTE: (PONTE_A, "ponte"), LABIRINTO: (LABIRINTO_A, "labirinto"),
                      SCHELETRO: (SCHELETRO_A, "scheletro")}.get(p.pos)

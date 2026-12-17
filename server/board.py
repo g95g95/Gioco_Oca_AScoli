@@ -3,15 +3,16 @@
 Unica fonte di verita' per le 63 caselle: la usano il server (regole),
 lo script Blender (modelli 3D) e il client (tramite /board.json).
 
-Composizione: 40 luoghi + 13 oche + 10 tradizioni = 63.
+Composizione: 40 luoghi + 13 picchi + 10 tradizioni = 63.
 """
 
-# Caselle "oca" della versione classica: una ogni 9 a partire da 5 e da 9.
-OCHE = (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59)
+# Le caselle che nel gioco classico hanno l'oca (una ogni 9 a partire da 5 e da 9).
+# Qui al posto dell'oca c'e' il picchio, l'uccello sacro dei Piceni.
+PICCHI = (5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59)
 
 ARRIVO = 63
 
-# effetto: None | "oca" | "ponte" | "locanda" | "pozzo" | "prigione"
+# effetto: None | "picchio" | "ponte" | "locanda" | "pozzo" | "prigione"
 #          | "labirinto" | "scheletro" | "dadi" | "arrivo"
 # (numero, tipo, nome, modello, effetto, testo)
 _L, _T = "luogo", "tradizione"
@@ -32,8 +33,8 @@ _CASELLE = [
      "La villa rossa con le colonne bianche che dà il nome alla frazione di Folignano."),
     (10, _L, "Stadio Cino e Lillo Del Duca", "stadio", None,
      "Casa dell'Ascoli. Sciarpa bianconera al collo e si canta."),
-    (11, _T, "Il Picchio", "picchio", None,
-     "L'uccello sacro dei Piceni, che guidò la migrazione fin qui. Oggi è anche il soprannome dell'Ascoli."),
+    (11, _T, "Cremini fritti", "cremini", None,
+     "Cubetti di crema fritta: nel fritto misto all'ascolana fanno coppia con le olive."),
     (12, _L, "Tempietto di Sant'Emidio Rosso", "tempietto_rosso", None,
      "L'ottagono rosso di Borgo Solestà, sul luogo dove la tradizione pone il martirio del patrono."),
     (13, _L, "Porta Maggiore e Ponte Maggiore", "porta_maggiore", None,
@@ -118,7 +119,8 @@ _CASELLE = [
      "Il salotto di Ascoli: sei arrivato, hai vinto!"),
 ]
 
-_OCA_TXT = "Oca! Avanzi ancora dello stesso tiro."
+_PICCHIO_TXT = ("Picchio! L'uccello sacro dei Piceni, che guidò la loro migrazione fin qui, "
+                "fa strada anche a te: avanzi ancora dello stesso tiro.")
 
 
 def caselle():
@@ -126,9 +128,9 @@ def caselle():
     by_n = {}
     for n, tipo, nome, modello, effetto, testo in _CASELLE:
         by_n[n] = dict(n=n, tipo=tipo, nome=nome, modello=modello, effetto=effetto, testo=testo)
-    for n in OCHE:
+    for n in PICCHI:
         assert n not in by_n, n
-        by_n[n] = dict(n=n, tipo="oca", nome="Oca", modello="oca", effetto="oca", testo=_OCA_TXT)
+        by_n[n] = dict(n=n, tipo="picchio", nome="Picchio", modello="picchio", effetto="picchio", testo=_PICCHIO_TXT)
     out = [by_n[n] for n in range(1, ARRIVO + 1)]
     return out
 
@@ -181,7 +183,7 @@ def celle_libere():
 
 
 # Sestieri della Quintana: danno nome e colori alle 6 pedine.
-# colori = [corpo dell'oca, foulard]. Sono i due colori di ogni sestiere, ordinati in modo
+# colori = [corpo del picchio, calotta]. Sono i due colori di ogni sestiere, ordinati in modo
 # che i sei corpi siano tutti diversi (nero, azzurro, giallo, rosso, bianco, verde).
 SESTIERI = [
     dict(nome="Porta Maggiore", colori=["#1b1b1d", "#1f9a48"]),   # nero e verde

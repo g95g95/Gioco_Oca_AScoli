@@ -760,19 +760,27 @@ def piazza_popolo(b):
         b.cyl(0, 0, 0, 0.9, 0.18, "trav2", n=12)
         b.cyl(0, 0, 0.18, 0.7, 0.14, "trav", n=12)
         with b.at(0, 0, 0.32):
-            b.oca(2.6, "oro")
+            b.picchio(2.6, "oro", "oro")
 
 
-# ------------------------------------------------------------------- oche
+# ----------------------------------------------------------------- picchi
 @modello
-def oca(b):
-    b.cyl(0, 0.05, 0, 0.8, 0.02, "acqua", n=12)
-    b.cyl(0.2, 0.1, 0.0, 0.5, 0.035, "acqua", n=10)
-    with b.at(0, 0.0, 0.02):
-        b.oca(2.4, "bianco")
-    for x, y in ((-0.6, 0.35), (-0.7, 0.2), (0.65, 0.4), (0.75, 0.25)):
-        b.cyl(x, y, 0, 0.012, 0.35, "bosco", n=3)
-        b.cyl(x, y, 0.33, 0.022, 0.09, "legno", n=5)
+def picchio(b):
+    """La casella del picchio (l'oca del gioco classico): un picchio verde al lavoro su un tronco."""
+    b.cyl(0.1, 0.1, 0, 0.75, 0.02, "erba", n=11)
+    b.cyl(0.42, 0.1, 0, 0.17, 1.75, "legno", n=7, r2=0.12)          # il tronco
+    with b.at(0.42, 0.1, 1.05, ry=55):
+        b.cyl(0, 0, 0, 0.05, 0.5, "legno", n=5)
+    b.sfera(0.9, 0.1, 1.45, 0.24, "bosco", jitter=0.12)
+    b.sfera(0.4, 0.15, 1.9, 0.38, "bosco", jitter=0.12)
+    b.sfera(0.3, 0.02, 0.62, 0.05, "scuro", sx=0.5)                 # il buco scavato a colpi di becco
+    with b.at(0.2, 0.1, 0.42, ry=-90):                              # il ramo su cui sta
+        b.cyl(0, 0, 0, 0.04, 0.5, "legno", n=5)
+    with b.at(-0.18, 0.1, 0.46, rot=90):                            # il picchio, becco contro il tronco
+        b.picchio(1.9, "verde", "rosso")
+    b.albero(-0.75, 0.45, 0, 0.8)
+    for x, y in ((-0.5, -0.35), (0.75, -0.3), (-0.2, 0.5)):
+        b.sfera(x, y, 0.03, 0.05, "fritto", sz=0.5)                 # trucioli
 
 
 # ------------------------------------------------------------- tradizioni
@@ -790,23 +798,17 @@ def olive(b):
 
 
 @modello
-def picchio(b):
-    b.cyl(0.25, 0.1, 0, 0.16, 1.7, "legno", n=7, r2=0.12)
-    with b.at(0.25, 0.1, 1.1, ry=50):
-        b.cyl(0, 0, 0, 0.05, 0.5, "legno", n=5)
-    b.sfera(0.72, 0.1, 1.5, 0.22, "bosco", jitter=0.12)
-    b.sfera(0.2, 0.15, 1.8, 0.34, "bosco", jitter=0.12)
-    with b.at(0.02, 0.0, 0.75, ry=-12):                    # il picchio verde
-        b.sfera(-0.05, 0, 0.12, 0.14, "verde", sx=0.8, sz=1.6, sub=2)
-        b.sfera(-0.03, 0, 0.42, 0.095, "verde", sub=2)
-        b.sfera(-0.04, 0, 0.5, 0.07, "rosso", sz=0.6, sub=2)
-        with b.at(0.03, 0, 0.42, ry=90):
-            b.cono(0, 0, 0, 0.03, 0.2, "nero", n=5)
-        for sy in (-1, 1):
-            b.sfera(0.02, sy * 0.07, 0.45, 0.018, "bianco")
-        with b.at(-0.1, 0, 0.0, ry=160):
-            b.cono(0, 0, 0, 0.06, 0.25, "pino", n=4)
-    b.cyl(-0.5, -0.3, 0, 0.3, 0.02, "erba", n=9)
+def cremini(b):
+    b.cyl(0, 0, 0, 0.75, 0.04, "bianco", n=14)
+    b.cyl(0, 0, 0.04, 0.6, 0.015, "trav", n=14)
+    pos = [(-0.28, 0.12, 20), (0.2, 0.18, -15), (0.02, -0.2, 40), (-0.3, -0.25, 5), (0.36, -0.14, 60), (0.0, 0.42, -30)]
+    for x, y, r in pos:                                    # cubetti di crema, impanati e fritti
+        with b.at(x, y, 0.055, rot=r):
+            b.box(0, 0, 0, 0.24, 0.2, 0.15, "fritto")
+            b.box(0, 0, 0.15, 0.2, 0.16, 0.012, "giallo")
+    with b.at(0.02, 0.05, 0.22, rot=12):
+        b.box(0, 0, 0, 0.24, 0.2, 0.15, "fritto")
+    b.sfera(0.5, 0.32, 0.12, 0.09, "erba2", sy=1.3, sub=2)   # un'oliva scappata dal piatto accanto
 
 
 @modello

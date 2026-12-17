@@ -16,12 +16,12 @@ def test_primo_tiro():
     assert mosse(g.tira("a", 6, 3)) == [(26, 35, "dadi")]
 
 
-def test_oca_e_ponte():
+def test_picchio_e_ponte():
     g = Game(["a", "b"])
-    assert mosse(g.tira("a", 2, 3)) == [(0, 5, "dadi"), (5, 10, "oca")]
+    assert mosse(g.tira("a", 2, 3)) == [(0, 5, "dadi"), (5, 10, "picchio")]
     assert mosse(g.tira("b", 3, 3)) == [(0, 6, "dadi"), (6, 12, "ponte")]
-    # catena di oche: da 10 con 4 -> 14 (oca) -> 18 (oca) -> 22
-    assert mosse(g.tira("a", 2, 2)) == [(10, 14, "dadi"), (14, 18, "oca"), (18, 22, "oca")]
+    # catena di picchi: da 10 con 4 -> 14 (picchio) -> 18 (picchio) -> 22
+    assert mosse(g.tira("a", 2, 2)) == [(10, 14, "dadi"), (14, 18, "picchio"), (18, 22, "picchio")]
 
 
 def test_locanda_salta_un_turno():
@@ -46,7 +46,7 @@ def test_pozzo_e_liberazione():
     g.player("c").pos = 2
     g.tira("a", 1, 2)                 # a nel pozzo (31)
     assert g.player("a").bloccato and g.di_turno == "b"
-    g.tira("b", 1, 1)                 # b a 27 (oca) -> 29
+    g.tira("b", 1, 1)                 # b a 27 (picchio) -> 29
     assert g.di_turno == "c"
     g.tira("c", 1, 1)                 # c a 4; a resta bloccato, tocca a b
     assert g.di_turno == "b"
@@ -87,13 +87,13 @@ def test_arrivo_esatto_e_rimbalzo():
         pass
 
 
-def test_rimbalzo_su_oca_continua_indietro():
+def test_rimbalzo_su_picchio_continua_indietro():
     g = Game(["a", "b"])
     for p in g.players:
         p.ha_tirato = True
     g.player("a").pos = 61
-    # 6: 62, 63, poi indietro 62, 61, 60, 59 (oca) -> ancora indietro di 6 -> 53
-    assert mosse(g.tira("a", 3, 3)) == [(61, 59, "dadi"), (59, 53, "oca")]
+    # 6: 62, 63, poi indietro 62, 61, 60, 59 (picchio) -> ancora indietro di 6 -> 53
+    assert mosse(g.tira("a", 3, 3)) == [(61, 59, "dadi"), (59, 53, "picchio")]
 
 
 def test_scambio_su_casella_occupata():

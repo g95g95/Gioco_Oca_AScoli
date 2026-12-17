@@ -31,11 +31,11 @@ PALETTE = {
     "sabbia": ("#dcc48e", 0.95, 0), "vetro": ("#a9d0df", 0.1, 0), "metallo": ("#9aa3ab", 0.45, 0),
     "fritto": ("#bf7f2f", 0.8, 0), "bottiglia": ("#23402b", 0.2, 0), "vino": ("#6e1423", 0.25, 0),
     # caselle
-    "t_luogo": ("#efe6d2", 0.8, 0), "t_oca": ("#f3d36b", 0.7, 0), "t_trad": ("#cfe3b4", 0.8, 0),
+    "t_luogo": ("#efe6d2", 0.8, 0), "t_picchio": ("#f3d36b", 0.7, 0), "t_trad": ("#cfe3b4", 0.8, 0),
     "t_spec": ("#eab19a", 0.8, 0), "t_dadi": ("#b9d3ee", 0.8, 0), "t_bordo": ("#b9a983", 0.9, 0),
     "tavolo": ("#2e4a3a", 0.9, 0), "cornice": ("#5a3d26", 0.6, 0),
     # pedina: il client ricolora questi due
-    "ped_corpo": ("#ffffff", 0.5, 0), "ped_banda": ("#888888", 0.5, 0), "becco": ("#f39c12", 0.6, 0),
+    "ped_corpo": ("#ffffff", 0.5, 0), "ped_banda": ("#888888", 0.5, 0), "becco": ("#8f9299", 0.5, 0),
 }
 
 _mat_cache = {}
@@ -292,25 +292,26 @@ class Builder:
         if mat2:
             self.box(x + 0.09, y, z + h - 0.12, 0.185, 0.014, 0.04, mat2)
 
-    def oca(self, s=1.0, corpo="bianco", banda=None):
-        """Oca stilizzata che guarda a sud. Alta circa 0.55 * s."""
+    def picchio(self, s=1.0, corpo="verde", cresta="rosso", banda=None):
+        """Picchio stilizzato, dritto in piedi, che guarda a sud. Alto circa 0.55 * s."""
         with self.at(s=s):
             if banda:
                 self.cyl(0, 0, 0, 0.14, 0.035, banda, n=10)
             z0 = 0.035 if banda else 0.0
-            self.sfera(0, 0.02, z0 + 0.13, 0.12, corpo, sy=1.4, sz=0.95, sub=2)
-            with self.at(0, 0.17, z0 + 0.17, rx=-60):
-                self.cono(0, 0, 0, 0.06, 0.12, corpo, n=5)        # coda
-            with self.at(0, -0.11, z0 + 0.16, rx=14):
-                self.cyl(0, 0, 0, 0.042, 0.29, corpo, n=6, r2=0.03)  # collo
-            self.sfera(0, -0.195, z0 + 0.455, 0.055, corpo, sub=2)
-            with self.at(0, -0.235, z0 + 0.45, rx=98):
-                self.cono(0, 0, 0, 0.028, 0.1, "becco", n=5)
+            self.sfera(0, 0.01, z0 + 0.2, 0.105, corpo, sx=0.92, sy=0.95, sz=1.55, sub=2)   # corpo
+            for sx in (-1, 1):                                                              # ali
+                self.sfera(sx * 0.082, 0.035, z0 + 0.2, 0.08, corpo, sx=0.4, sy=0.9, sz=1.35, sub=2)
+            with self.at(0, 0.07, z0 + 0.17, rx=-150):                                      # coda rigida
+                self.cono(0, 0, 0, 0.045, 0.16, corpo, n=4)
+            self.sfera(0, -0.03, z0 + 0.42, 0.075, corpo, sub=2)                            # testa
+            self.sfera(0, 0.0, z0 + 0.478, 0.058, cresta, sx=0.85, sy=1.25, sz=0.6, sub=2)  # calotta
+            with self.at(0, -0.035, z0 + 0.515, rx=-35):
+                self.cono(0, 0, 0, 0.026, 0.07, cresta, n=4)                                # ciuffo
+            with self.at(0, -0.09, z0 + 0.415, rx=92):                                      # becco lungo e dritto
+                self.cono(0, 0, 0, 0.024, 0.16, "becco", n=5)
             for sx in (-1, 1):
-                self.sfera(sx * 0.043, -0.22, z0 + 0.475, 0.012, "nero")
-            if banda:
-                with self.at(0, -0.135, z0 + 0.26, rx=14):
-                    self.cyl(0, 0, 0, 0.046, 0.04, banda, n=6)   # foulard
+                self.sfera(sx * 0.05, -0.075, z0 + 0.44, 0.02, "bianco", sub=1)
+                self.sfera(sx * 0.058, -0.09, z0 + 0.44, 0.011, "nero", sub=1)
 
     # -- chiusura -------------------------------------------------------------
     def finish(self, name, collection=None):
