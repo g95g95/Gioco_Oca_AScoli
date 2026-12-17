@@ -10,6 +10,7 @@ class Client:
     def __init__(self, session, url):
         self.session, self.url = session, url
         self.stato, self.io, self.token, self.chat, self.errori = None, None, None, [], []
+        self.sostituito = False
 
     async def apri(self, primo):
         self.ws = await self.session.ws_connect(self.url)
@@ -28,6 +29,8 @@ class Client:
                 self.chat.append(m["m"])
             elif m["t"] == "errore":
                 self.errori.append(m["testo"])
+            elif m["t"] == "sostituito":
+                self.sostituito = True
 
     async def manda(self, **k):
         await self.ws.send_json(k)
@@ -77,6 +80,15 @@ async def main():
         assert [m["connesso"] for m in a.stato["membri"]] == [True, True, False]
         c2 = Client(s, url); await c2.apri(dict(t="riprendi", codice=cod, token=c.token)); await asyncio.sleep(0.1)
         assert c2.io == c.io and c2.chat and all(m["connesso"] for m in a.stato["membri"])
+        # stessa persona da una seconda scheda: nessun doppione, la prima scheda viene avvisata e chiusa
+        c3 = Client(s, url); await c3.apri(dict(t="riprendi", codice=cod, token=c.token)); await asyncio.sleep(0.15)
+        assert c3.io == c.io and c2.sostituito and c2.ws.closed
+        assert len(a.stato["membri"]) == 3 and all(m["connesso"] for m in a.stato["membri"])
+        c2 = c3
+        # token sbagliato: sessione scaduta, nessun ingresso
+        y = Client(s, url); await y.apri(dict(t="riprendi", codice=cod, token="inventato")); await asyncio.sleep(0.1)
+        assert y.io is None and y.errori and len(a.stato["membri"]) == 3
+        await y.ws.close()
         per_id = {a.io: a, bb.io: bb, c2.io: c2}
         tiri = 0
         while a.stato["stato"] == "gioco" and tiri < 3000:

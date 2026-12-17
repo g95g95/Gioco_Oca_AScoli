@@ -137,6 +137,14 @@ Chi organizza scrive il nome e preme **Crea una stanza**. Gli altri scrivono il 
   quindi non perdi nulla: serve solo a non bloccare gli altri.
 - Se ti cade la connessione o ricarichi la pagina, **rientri da solo** nella stessa stanza con la tua pedina.
   Nel frattempo il tuo turno viene saltato.
+- **Il link d'invito ti riconosce.** Se riapri il link di una stanza in cui sei già entrato (anche in un'altra scheda,
+  o dopo aver chiuso il browser), rientri come lo stesso giocatore, con lo stesso nome e la stessa pedina:
+  non ti viene chiesto di registrarti di nuovo e non si creano doppioni. Vale per 24 ore, sullo stesso browser.
+- **Una pedina, una scheda.** Se apri la stessa stanza in due schede, gioca l'ultima aperta; l'altra mostra
+  "Stai giocando in un'altra scheda" con il bottone **Gioca qui** per riprendersi il posto.
+- Il bottone **Esci**, in alto, ti fa lasciare la stanza: da quel momento il link ti chiederà di nuovo il nome.
+- Per provare **due giocatori dallo stesso PC** usa due browser diversi, oppure una finestra normale e una anonima:
+  due schede dello stesso browser sono la stessa persona.
 - Se l'host resta scollegato per più di 20 secondi, il ruolo passa a un altro giocatore collegato.
 
 ### 3.4 Da telefono
@@ -206,7 +214,8 @@ Niente. Stanze, partite e chat vivono **solo in memoria**:
 
 - quando una stanza resta vuota per 10 minuti viene cancellata, chat compresa;
 - se riavvii il server sparisce tutto;
-- non ci sono account, password o dati salvati su disco. Il browser ricorda solo il tuo nome e, finché la scheda è aperta, la stanza in cui sei.
+- non ci sono account, password o dati salvati su disco. Il browser ricorda solo il tuo nome e, per 24 ore,
+  le stanze in cui sei entrato (serve a farti rientrare dal link senza registrarti di nuovo).
 
 ## 5. Le regole, spiegate
 
@@ -482,6 +491,7 @@ I messaggi sono in JSON (un formato di testo per scambiare dati), sul percorso `
 | `stato` | la stanza (membri, partita, turno, tempo rimasto) più gli `eventi` da animare |
 | `chat` | un nuovo messaggio |
 | `errore` | qualcosa non va (stanza inesistente, non è il tuo turno…) |
+| `sostituito` | la stessa persona ha aperto la stanza in un'altra scheda: questa smette di riconnettersi |
 
 Altri indirizzi utili: `/board.json` (le caselle con le posizioni) e `/salute` (controllo che il server sia vivo).
 
@@ -554,10 +564,11 @@ python tests/test_server.py    # una partita completa via WebSocket contro il se
 Il primo controlla ogni regola della [sezione 5](#5-le-regole-spiegate) con tiri decisi a mano (primo tiro, oche, ponte,
 locanda, pozzo, prigione, labirinto, scheletro, rimbalzo, scambio, tutti bloccati, disconnessione) e poi verifica che
 migliaia di partite a caso finiscano sempre, senza mai due pedine sulla stessa casella. Il secondo prova stanze,
-chat, permessi dell'host, riconnessione, rivincita e tiro automatico.
+chat, permessi dell'host, riconnessione, seconda scheda dello stesso giocatore, rivincita e tiro automatico.
 
 **Stato delle prove.** Oltre a questi test, una partita completa è stata giocata dall'interfaccia in Chrome
-(creazione stanza, ingresso, chat, tiri, ricarica della pagina, spettatore, vittoria, rivincita) senza errori.
+(creazione stanza, ingresso, chat, tiri, ricarica della pagina, link d'invito riaperto in un'altra scheda,
+spettatore, uscita, vittoria, rivincita) senza errori.
 Non è ancora stato provato su Windows, dietro un vero Cloudflare Tunnel e su un telefono fisico.
 
 ## 11. Problemi comuni
@@ -571,6 +582,7 @@ Non è ancora stato provato su Windows, dietro un vero Cloudflare Tunnel e su un
 | Tabellone nero o pagina vuota | Il browser non ha WebGL (la tecnologia che disegna il 3D) attivo: aggiorna il browser o attiva l'accelerazione hardware |
 | Gli amici non riescono a entrare dalla rete di casa | Avvia con `HOST=0.0.0.0` e autorizza Python nel firewall di Windows |
 | "Connessione persa, riprovo…" continuo dietro un proxy | Il proxy deve lasciar passare le connessioni WebSocket verso `/ws`. Cloudflare Tunnel lo fa da solo |
+| Voglio provare due giocatori dallo stesso PC | Usa due browser diversi o una finestra anonima: due schede dello stesso browser sono lo stesso giocatore |
 | "Stanza non trovata" | Il codice è sbagliato, oppure la stanza è rimasta vuota per 10 minuti o il server è stato riavviato |
 | `pip install bpy` non trova una versione | La tua versione di Python non è quella richiesta da `bpy`: vedi la [sezione 9](#9-modificare-tabellone-e-modelli-3d). Per giocare non serve |
 

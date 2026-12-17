@@ -137,6 +137,8 @@ button { cursor: pointer; }
   #testata h1 { font-size: 16px; white-space: nowrap; }
   #invito { font-size: 0; padding: 6px 12px; }
   #invito b { font-size: 13px; }
+  #testata h1 { margin-right: auto; }
+  #testata { gap: 6px; }
   #giocatori { top: 44px; left: 8px; right: 8px; width: auto; padding: 4px; }
   #giocatori ul { display: flex; gap: 4px; overflow-x: auto; }
   #giocatori li { grid-template-columns: 22px auto auto; padding: 4px 8px; flex: none; }

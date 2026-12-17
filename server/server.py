@@ -239,7 +239,14 @@ async def ws_handler(request):
                         await errore("Sessione scaduta.", "sessione")
                         continue
                     if m.connesso and m.ws is not ws:
-                        await m.ws.close()
+                        # stessa persona da un'altra scheda: la vecchia viene avvisata e chiusa,
+                        # cosi' non prova a riconnettersi rubando di nuovo il posto
+                        vecchia = m.ws
+                        try:
+                            await vecchia.send_str(json.dumps(dict(t="sostituito")))
+                        except Exception:
+                            pass
+                        await vecchia.close()
                     stanza, io = s, m
                     io.ws = ws
                     await benvenuto()

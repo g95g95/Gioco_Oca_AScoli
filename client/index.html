@@ -16,6 +16,7 @@
 <header id="testata">
   <h1>Il Gioco dell'Oca <span>di Ascoli</span></h1>
   <button id="invito" class="pillola" hidden title="Copia il link d'invito">Stanza <b id="codice"></b> · copia link</button>
+  <button id="esci" class="pillola" hidden title="Esci dalla stanza">Esci</button>
 </header>
 
 <aside id="giocatori" hidden>
@@ -69,6 +70,15 @@
     <button id="avvia" class="primario" hidden>Avvia la partita</button>
     <p class="sotto" id="attesa-nota"></p>
     <p class="errore" id="errore-attesa"></p>
+  </div>
+  <div class="carta" id="rientro" hidden>
+    <h2>Stanza <span id="rientro-codice"></span></h2>
+    <p class="sotto">Ci sei già: ti riporto dentro…</p>
+  </div>
+  <div class="carta" id="altrove" hidden>
+    <h2>Stai giocando in un'altra scheda</h2>
+    <p class="sotto">Questa stanza è aperta in un'altra scheda o finestra di questo browser. La tua pedina è una sola: scegli dove usarla.</p>
+    <button id="gioca-qui" class="primario">Gioca qui</button>
   </div>
   <div class="carta" id="fine" hidden>
     <div class="coppa">🪿</div>

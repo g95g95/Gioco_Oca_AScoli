@@ -19,7 +19,25 @@ let ws = null;
 let coda = Promise.resolve();   // animazioni in fila
 let inAnimazione = 0;
 const pedine = new Map();    // id giocatore -> { gruppo, pos }
-let sessione = JSON.parse(sessionStorage.getItem('oca') || 'null');
+let sessione = null;         // { codice, token } della stanza in cui sono
+
+// Le sessioni stanno nel browser (localStorage), una per stanza: cosi' riaprire il link
+// d'invito, anche in un'altra scheda, riporta dentro come lo stesso giocatore.
+const GIORNO = 24 * 3600 * 1000;
+function sessioniSalvate() {
+  try {
+    const tutte = JSON.parse(localStorage.getItem('oca-sessioni') || '{}');
+    for (const c of Object.keys(tutte)) if (Date.now() - tutte[c].quando > GIORNO) delete tutte[c];
+    return tutte;
+  } catch { return {}; }
+}
+function salvaSessione(codice, token) {
+  const tutte = sessioniSalvate();
+  if (token) tutte[codice] = { token, quando: Date.now() }; else delete tutte[codice];
+  try { localStorage.setItem('oca-sessioni', JSON.stringify(tutte)); } catch { /* navigazione privata */ }
+}
+let ripiego = null;          // cosa mandare se la sessione salvata non vale piu'
+let altrove = false;         // questa scheda e' stata sostituita da un'altra
 
 // ---------------------------------------------------------------- scena 3D
 const canvas = $('scena');
@@ -311,12 +329,14 @@ function disegnaAttesa() {
 
 let scadenza = 0;
 function aggiornaInterfaccia() {
-  if (!stanza) return;
+  if (!stanza || altrove) return;
   const inGioco = stanza.stato !== 'lobby';
   $('codice').textContent = stanza.codice;
   $('attesa-codice').textContent = stanza.codice;
   $('invito').hidden = false;
+  $('esci').hidden = false;
   $('ingresso').hidden = true;
+  $('rientro').hidden = true;
   $('attesa').hidden = inGioco;
   $('giocatori').hidden = !inGioco;
   $('plancia').hidden = !inGioco;
@@ -434,8 +454,11 @@ async function anima(eventi) {
 function ricevi(msg) {
   if (msg.t === 'benvenuto') {
     io = msg.tu;
-    sessione = { codice: msg.codice, token: msg.token, nome: sessione?.nome || $('nome').value };
-    sessionStorage.setItem('oca', JSON.stringify(sessione));
+    sessione = { codice: msg.codice, token: msg.token };
+    salvaSessione(msg.codice, msg.token);
+    ripiego = null; altrove = false;
+    stanza = null;
+    $('altrove').hidden = true; $('rientro').hidden = true;
     history.replaceState(null, '', '?s=' + msg.codice + (FERMO ? '&fermo' : ''));
     $('messaggi').replaceChildren();
     for (const m of msg.chat) riga('', '', m);
@@ -456,12 +479,19 @@ function ricevi(msg) {
         aggiornaInterfaccia();
       });
     }
+  } else if (msg.t === 'sostituito') {
+    altrove = true;                              // la stessa persona ha aperto la stanza in un'altra scheda
+    for (const id of ['ingresso', 'attesa', 'fine', 'rientro']) $(id).hidden = true;
+    $('altrove').hidden = false;
+    $('velo').classList.remove('nascosto');
   } else if (msg.t === 'chat') {
     riga('', '', msg.m);
   } else if (msg.t === 'errore') {
-    if (msg.codice === 'sessione') {
-      sessionStorage.removeItem('oca'); sessione = null; stanza = null; io = null;
-      $('ingresso').hidden = false; $('attesa').hidden = true; $('velo').classList.remove('nascosto');
+    if (msg.codice === 'sessione') {            // la sessione salvata non vale piu'
+      if (sessione) salvaSessione(sessione.codice, null);
+      sessione = null; stanza = null; io = null;
+      if (ripiego) { manda(ripiego); ripiego = null; return; }   // avevo gia' nome e codice: entro da nuovo
+      mostraIngresso();
       return;
     }
     const dove = stanza ? (stanza.stato === 'lobby' ? $('errore-attesa') : null) : $('errore-ingresso');
@@ -477,7 +507,7 @@ function connetti(primo) {
   ws.onopen = () => ws.send(JSON.stringify(primoMessaggio));
   ws.onmessage = (e) => ricevi(JSON.parse(e.data));
   ws.onclose = () => {
-    if (!sessione) return;                       // non siamo mai entrati
+    if (!sessione || altrove) return;            // mai entrati, oppure si gioca in un'altra scheda
     avviso('Connessione persa, riprovo…');
     setTimeout(() => connetti({ t: 'riprendi', codice: sessione.codice, token: sessione.token }), 2000);
   };
@@ -491,9 +521,31 @@ function entra(tipo) {
   if (!nome) { $('errore-ingresso').textContent = 'Scrivi il tuo nome.'; $('nome').focus(); return; }
   if (tipo === 'entra' && codice.length !== 4) { $('errore-ingresso').textContent = 'Il codice ha 4 lettere.'; return; }
   localStorage.setItem('oca-nome', nome);
-  sessione = null;
+  sessione = null; stanza = null; io = null;
   if (ws) { ws.onclose = null; ws.close(); }
-  connetti(tipo === 'crea' ? { t: 'crea', nome } : { t: 'entra', codice, nome });
+  const salvata = tipo === 'entra' && sessioniSalvate()[codice];
+  if (salvata) {                                 // in questa stanza ci sono gia': rientro, non mi riregistro
+    sessione = { codice, token: salvata.token };
+    ripiego = { t: 'entra', codice, nome };
+    connetti({ t: 'riprendi', codice, token: salvata.token });
+  } else {
+    connetti(tipo === 'crea' ? { t: 'crea', nome } : { t: 'entra', codice, nome });
+  }
+}
+
+function mostraIngresso() {
+  for (const id of ['attesa', 'fine', 'altrove', 'rientro']) $(id).hidden = true;
+  for (const id of ['giocatori', 'plancia', 'chat', 'apri-chat', 'invito', 'esci', 'scheda']) $(id).hidden = true;
+  $('ingresso').hidden = false;
+  $('velo').classList.remove('nascosto');
+}
+
+function esci() {
+  if (!sessione || !confirm('Vuoi uscire dalla stanza?')) return;
+  salvaSessione(sessione.codice, null);
+  sessione = null;
+  if (ws) { ws.onclose = null; manda({ t: 'esci' }); }
+  setTimeout(() => { location.href = location.pathname; }, 150);   // si riparte dalla schermata iniziale
 }
 
 const linkInvito = () => location.origin + location.pathname + '?s=' + stanza.codice;
@@ -512,6 +564,13 @@ $('copia').onclick = (e) => copiaLink(e.currentTarget);
 $('invito').onclick = () => { navigator.clipboard?.writeText(linkInvito()); avviso('Link d\'invito copiato.'); };
 $('avvia').onclick = () => manda({ t: 'avvia' });
 $('rivincita').onclick = () => manda({ t: 'avvia' });
+$('esci').onclick = esci;
+$('gioca-qui').onclick = () => {                 // riprendo il posto in questa scheda
+  altrove = false;
+  $('altrove').hidden = true; $('rientro').hidden = false;
+  $('rientro-codice').textContent = sessione.codice;
+  connetti({ t: 'riprendi', codice: sessione.codice, token: sessione.token });
+};
 $('guarda').onclick = () => { vistaLibera = true; aggiornaInterfaccia(); };
 $('tira').onclick = () => { $('tira').disabled = true; manda({ t: 'tira' }); };
 $('form-chat').onsubmit = (e) => {
@@ -575,10 +634,14 @@ $('nome').value = localStorage.getItem('oca-nome') || '';
 if (parametri.get('s')) $('codice-in').value = parametri.get('s').toUpperCase().slice(0, 4);
 
 caricaScena().then(() => {
-  if (sessione && (!parametri.get('s') || parametri.get('s').toUpperCase() === sessione.codice)) {
-    connetti({ t: 'riprendi', codice: sessione.codice, token: sessione.token });
-  } else {
-    sessione = null;
+  // link d'invito di una stanza in cui questo browser e' gia' entrato: si rientra, senza riregistrarsi
+  const codiceLink = (parametri.get('s') || '').toUpperCase().slice(0, 4);
+  const salvata = codiceLink && sessioniSalvate()[codiceLink];
+  if (salvata) {
+    sessione = { codice: codiceLink, token: salvata.token };
+    $('ingresso').hidden = true; $('rientro').hidden = false;
+    $('rientro-codice').textContent = codiceLink;
+    connetti({ t: 'riprendi', codice: codiceLink, token: salvata.token });
   }
   if (FERMO) disegna(); else ciclo();
   window.oca = { disegna, camera, controls, scene, renderer, get board() { return board; }, get stanza() { return stanza; }, get coda() { return coda; } };
